@@ -1,0 +1,58 @@
+// Keep multi-page navigation predictable: native links, no scripted page swaps.
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+window.addEventListener('pageshow', () => { window.scrollTo(0, 0); });
+
+document.addEventListener('DOMContentLoaded', async () => {
+  const toggle = document.querySelector('.menu-toggle');
+  const nav = document.querySelector('.main-nav');
+  toggle?.addEventListener('click', () => { const open = nav.classList.toggle('is-open'); toggle.setAttribute('aria-expanded', String(open)); });
+  document.querySelectorAll('.main-nav a').forEach(a => { if (a.dataset.page === document.body.dataset.page) a.classList.add('active'); });
+  const year = document.getElementById('year'); if (year) year.textContent = new Date().getFullYear();
+  const copy = await SiteData.get('data/site-content.json', null);
+  if (copy) {
+    document.querySelectorAll('[data-copy]').forEach(el => {
+      const path = el.dataset.copy.split('.'); let value = copy; for (const key of path) value = value?.[key];
+      if (typeof value === 'string') el.textContent = value;
+    });
+    document.querySelectorAll('[data-placeholder]').forEach(el => {
+      const path = el.dataset.placeholder.split('.'); let value = copy; for (const key of path) value = value?.[key];
+      if (typeof value === 'string') el.placeholder = value;
+    });
+  }
+  const home = await SiteData.get('data/homepage.json', null);
+  if (home) {
+    document.querySelectorAll('[data-content]').forEach(el => {
+      const path = el.dataset.content.split('.'); let value = home; for (const key of path) value = value?.[key];
+      if (typeof value === 'string') el.textContent = value;
+    });
+    const objectives = document.getElementById('objectives-list');
+    if (objectives && Array.isArray(home.objectives) && home.objectives.length) objectives.innerHTML = home.objectives.map((item, i) => `<article class="objective-card"><span>${String(i+1).padStart(2,'0')}</span><h3>${escapeHTML(item)}</h3><p>خطوة نحو مجتمع أكثر وعيًا واستعدادًا.</p></article>`).join('');
+    const managerName = document.getElementById('manager-name');
+    const managerRole = document.getElementById('manager-role');
+    const managerImage = document.getElementById('manager-image');
+    if (home.manager) {
+      if (managerName && home.manager.name) managerName.textContent = home.manager.name;
+      if (managerRole && home.manager.role) managerRole.textContent = home.manager.role;
+      if (managerImage && home.manager.image) managerImage.innerHTML = `<img src="${escapeHTML(home.manager.image)}" alt="${escapeHTML(home.manager.name || 'مدير المشروع')}">`;
+    }
+  }
+  if (document.body.dataset.page === 'project') loadMembers();
+  if (document.body.dataset.page === 'courses') loadCourses();
+  if (document.body.dataset.page === 'contact') loadContacts();
+});
+function escapeHTML(value='') { return String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+async function loadMembers() {
+  const grid = document.getElementById('members-grid'); const members = await SiteData.get('data/members.json', []);
+  if (!Array.isArray(members) || !members.length) { grid.innerHTML = '<div class="empty-state">سيتم الإعلان عن أعضاء المشروع قريبًا.</div>'; return; }
+  grid.innerHTML = members.map(m => `<article class="member-card">${m.image ? `<img src="${escapeHTML(m.image)}" alt="${escapeHTML(m.name)}">` : '<div class="member-placeholder">✚</div>'}<h3>${escapeHTML(m.name)}</h3><p>${escapeHTML(m.role || '')}</p></article>`).join('');
+}
+async function loadCourses() {
+  const grid = document.getElementById('courses-grid'); const courses = await SiteData.get('data/courses.json', []);
+  if (!Array.isArray(courses) || !courses.length) { const copy = await SiteData.get('data/site-content.json', {}); const msg = copy?.courses?.emptyMessage || 'ستُعلن الدورات ومواعيد التسجيل قريبًا بإذن الله.'; grid.innerHTML = `<div class="empty-state">${escapeHTML(msg)}</div>`; return; }
+  grid.innerHTML = courses.map(c => `<article class="course-card"><span class="course-symbol">◇</span><h3>${escapeHTML(c.name)}</h3><p>${escapeHTML(c.description || '')}</p>${(c.information || []).map(x => `<div class="course-info"><b>${escapeHTML(x.title)}</b><p>${escapeHTML(x.content)}</p></div>`).join('')}</article>`).join('');
+}
+async function loadContacts() {
+  const box = document.getElementById('contact-list'); const data = await SiteData.get('data/settings.json', {}); const kinds = [['email','البريد الإلكتروني','✉',v=>`mailto:${v}`],['phone','الهاتف','☎',v=>`tel:${v}`],['facebook','Facebook','f',v=>v],['instagram','Instagram','◎',v=>v],['tiktok','TikTok','♪',v=>v]];
+  const cards = kinds.flatMap(([key,label,icon,href]) => (data[key] || []).filter(Boolean).map(v => `<a class="contact-card" href="${escapeHTML(href(v))}" ${['facebook','instagram','tiktok'].includes(key) ? 'target="_blank" rel="noopener noreferrer"' : ''}><span class="contact-icon">${icon}</span><span><small>${label}</small><b>${escapeHTML(v)}</b></span><span class="arrow">←</span></a>`));
+  box.innerHTML = cards.length ? cards.join('') : '<div class="empty-state">سيتم إضافة وسائل التواصل الرسمية قريبًا.</div>';
+}
