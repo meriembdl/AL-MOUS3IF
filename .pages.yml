@@ -1,0 +1,196 @@
+media:
+  input: public/uploads
+  output: /uploads
+
+content:
+  - name: site-text
+    label: نصوص الموقع والصفحات
+    type: file
+    path: data/site-content.json
+    fields:
+      - name: global
+        label: النصوص العامة والقائمة
+        type: object
+        fields:
+          - { name: navHome, label: الرئيسية, type: string }
+          - { name: navLibrary, label: مكتبة الإسعافات, type: string }
+          - { name: navProject, label: مشروع المُسعِف, type: string }
+          - { name: navCourses, label: الدورات, type: string }
+          - { name: navContact, label: تواصلوا معنا, type: string }
+          - { name: emergencyLabel, label: زر الطوارئ, type: string }
+          - { name: footerTagline, label: عبارة التذييل, type: string }
+          - { name: copyright, label: حقوق النشر, type: string }
+          - { name: floatLabel, label: تسمية زر الطوارئ العائم, type: string }
+      - name: home
+        label: نصوص الرئيسية
+        type: object
+        fields:
+          - { name: heroNote, label: ملاحظة الواجهة, type: string }
+          - { name: emergencyCard, label: بطاقة رقم الحماية المدنية, type: string }
+          - { name: valuesCard, label: بطاقة قيم المشروع, type: string }
+          - { name: introEyebrow, label: عنوان قسم التعريف الصغير, type: string }
+          - { name: introTitle, label: عنوان قسم التعريف, type: string }
+          - { name: introLink, label: رابط اكتشف المشروع, type: string }
+          - { name: objectivesEyebrow, label: عنوان الأهداف الصغير, type: string }
+          - { name: objectivesTitle, label: عنوان الأهداف, type: string }
+          - { name: objectivesDescription, label: وصف الأهداف, type: text }
+          - { name: managerEyebrow, label: عنوان قسم المدير, type: string }
+          - { name: managerDefaultName, label: الاسم الافتراضي للمدير, type: string }
+          - { name: managerDefaultRole, label: الصفة الافتراضية للمدير, type: string }
+          - { name: calloutEyebrow, label: عنوان التنبيه الصغير, type: string }
+          - { name: calloutTitle, label: نص التنبيه, type: text }
+          - { name: calloutSubtitle, label: وصف رقم الطوارئ, type: string }
+      - name: library
+        label: نصوص مكتبة الإسعافات
+        type: object
+        fields:
+          - { name: eyebrow, label: العبارة الصغيرة, type: string }
+          - { name: title, label: العنوان, type: string }
+          - { name: description, label: الوصف, type: text }
+          - { name: alert, label: تنبيه الطوارئ, type: text }
+          - { name: searchPlaceholder, label: نص البحث, type: string }
+          - { name: oldest, label: ترتيب الأقدم, type: string }
+          - { name: newest, label: ترتيب الأحدث, type: string }
+          - { name: alphabetical, label: الترتيب حسب الاسم, type: string }
+          - { name: disclaimer, label: التنويه, type: string }
+      - name: project
+        label: نصوص صفحة المشروع
+        type: object
+        fields:
+          - { name: eyebrow, label: العبارة الصغيرة, type: string }
+          - { name: title, label: العنوان, type: string }
+          - { name: description, label: الوصف, type: text }
+          - { name: storyEyebrow, label: عنوان الرسالة الصغير, type: string }
+          - { name: storyTitle, label: عنوان الرسالة, type: string }
+          - { name: storySecondParagraph, label: الفقرة الثانية, type: text }
+          - { name: teamEyebrow, label: عنوان الفريق الصغير, type: string }
+          - { name: teamTitle, label: عنوان الفريق, type: string }
+          - { name: teamDescription, label: وصف الفريق, type: text }
+          - { name: scoutTitle, label: عنوان الإشراف, type: string }
+          - { name: scoutDescription, label: وصف الإشراف, type: text }
+      - name: courses
+        label: نصوص صفحة الدورات
+        type: object
+        fields:
+          - { name: eyebrow, label: العبارة الصغيرة, type: string }
+          - { name: title, label: العنوان, type: string }
+          - { name: description, label: الوصف, type: text }
+          - { name: generalTitle, label: عنوان الدورات العامة, type: string }
+          - { name: generalDescription, label: وصف الدورات العامة, type: text }
+          - { name: specializedTitle, label: عنوان الدورات المتخصصة, type: string }
+          - { name: specializedDescription, label: وصف الدورات المتخصصة, type: text }
+          - { name: certificateTitle, label: عنوان الشهادات, type: string }
+          - { name: certificateDescription, label: وصف الشهادات, type: text }
+          - { name: programEyebrow, label: عنوان البرنامج الصغير, type: string }
+          - { name: programTitle, label: عنوان البرنامج, type: string }
+          - { name: emptyMessage, label: رسالة عدم وجود دورات, type: text }
+      - name: contact
+        label: نصوص صفحة التواصل
+        type: object
+        fields:
+          - { name: eyebrow, label: العبارة الصغيرة, type: string }
+          - { name: title, label: العنوان, type: string }
+          - { name: description, label: الوصف, type: text }
+          - { name: contactEyebrow, label: عنوان التواصل الصغير, type: string }
+          - { name: contactTitle, label: عنوان التواصل, type: string }
+          - { name: contactDescription, label: وصف التواصل, type: text }
+          - { name: emergencyTitle, label: عنوان الطوارئ, type: string }
+          - { name: emergencyDescription, label: وصف الطوارئ, type: string }
+
+  - name: homepage
+    label: الصفحة الرئيسية
+    type: file
+    path: data/homepage.json
+    fields:
+      - name: hero
+        label: الواجهة الرئيسية
+        type: object
+        fields:
+          - { name: eyebrow, label: العبارة الصغيرة, type: string }
+          - { name: title, label: العنوان, type: string, required: true }
+          - { name: subtitle, label: العنوان الفرعي, type: string }
+          - { name: description, label: الوصف, type: text }
+          - { name: primaryCta, label: نص الزر الأول, type: string }
+          - { name: secondaryCta, label: نص الزر الثاني, type: string }
+      - { name: introduction, label: تعريف المشروع, type: text }
+      - { name: objectives, label: أهداف المشروع, type: string, list: true }
+      - name: manager
+        label: مدير المشروع
+        type: object
+        fields:
+          - { name: name, label: الاسم, type: string }
+          - { name: role, label: الصفة, type: string }
+          - { name: image, label: الصورة, type: image }
+      - name: closing
+        label: النص الختامي
+        type: object
+        fields:
+          - { name: title, label: العنوان, type: string }
+          - { name: description, label: النص, type: text }
+
+  - name: cases
+    label: مكتبة الإسعافات الأولية
+    type: collection
+    path: data/cases
+    format: json
+    operations:
+      create: false
+      rename: false
+    actions:
+      - name: create-case
+        label: إنشاء حالة جديدة وترقيمها آليًا
+        workflow: create-case.yml
+        scope: collection
+        confirm:
+          title: إنشاء حالة إسعافية جديدة؟
+          message: سيتم إنشاء ملف جديد برقم متسلسل دون تغيير أرقام الحالات السابقة.
+          button: إنشاء الحالة
+    fields:
+      - { name: id, label: المعرّف, type: string, hidden: true, readonly: true }
+      - { name: number, label: رقم الحالة, type: number, readonly: true, required: true }
+      - { name: name, label: اسم الحالة, type: string, required: true }
+      - { name: signs, label: العلامات, type: string, list: true }
+      - { name: intervention, label: كيف نتدخل؟ (خطوة في كل سطر), type: string, list: true }
+      - { name: precautions, label: تجنّب, type: string, list: true }
+
+  - name: members
+    label: أعضاء المشروع
+    type: file
+    path: data/members.json
+    list: true
+    fields:
+      - { name: name, label: الاسم, type: string, required: true }
+      - { name: role, label: الدور أو الصفة, type: string }
+      - { name: image, label: الصورة, type: image }
+
+  - name: courses
+    label: الدورات التكوينية
+    type: file
+    path: data/courses.json
+    list: true
+    fields:
+      - { name: name, label: اسم الدورة, type: string, required: true }
+      - { name: description, label: وصف الدورة, type: text }
+      - name: information
+        label: معلومات إضافية
+        type: object
+        list: true
+        fields:
+          - { name: title, label: عنوان المعلومة, type: string }
+          - { name: content, label: محتوى المعلومة, type: text }
+
+  - name: contacts
+    label: معلومات التواصل
+    type: file
+    path: data/settings.json
+    fields:
+      - { name: email, label: البريد الإلكتروني (يمكن إضافة عدة عناوين), type: string, list: true }
+      - { name: phone, label: أرقام الهاتف, type: string, list: true }
+      - { name: facebook, label: روابط Facebook, type: string, list: true }
+      - { name: instagram, label: روابط Instagram, type: string, list: true }
+      - { name: tiktok, label: روابط TikTok, type: string, list: true }
+
+settings:
+  content:
+    merge: true
+  config: false
