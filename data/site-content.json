@@ -1,6 +1,6 @@
 {
   "global": {
-    "navHome": "الرئيسية",
+    "navHome": "الصفحة الرئيسية",
     "navLibrary": "مكتبة الإسعافات",
     "navProject": "مشروع المُسعِف",
     "navCourses": "الدورات",
@@ -11,6 +11,9 @@
     "floatLabel": "طوارئ"
   },
   "home": {
+    "heroNote": "المعرفة قد تصنع فرقًا في لحظة",
+    "emergencyCard": "رقم الحماية المدنية",
+    "valuesCard": "وعي • استعداد • مساعدة",
     "introEyebrow": "من نحن",
     "introTitle": "مبادرة صغيرة… وأثر كبير",
     "introLink": "اكتشف المشروع ←",
@@ -22,10 +25,7 @@
     "managerDefaultRole": "فريق مشروع المُسعِف",
     "calloutEyebrow": "تذكّر دائمًا",
     "calloutTitle": "في الحالات الخطيرة، اتصل أولًا بالحماية المدنية",
-    "calloutSubtitle": "رقم الحماية المدنية في الجزائر",
-    "heroNote": "المعرفة قد تصنع فرقًا في لحظة",
-    "emergencyCard": "رقم الحماية المدنية",
-    "valuesCard": "وعي • استعداد • مساعدة"
+    "calloutSubtitle": "رقم الحماية المدنية في الجزائر"
   },
   "library": {
     "eyebrow": "تعلّم • استعد • ساعد",
