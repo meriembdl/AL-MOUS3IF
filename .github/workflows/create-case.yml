@@ -9,51 +9,24 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: create-case-${{ github.ref }}
+  group: case-files-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   create:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
-      - name: Create next numbered case
-        shell: bash
-        run: |
-          python3 - <<'PY'
-          import json, re
-          from pathlib import Path
-          folder = Path('data/cases')
-          folder.mkdir(parents=True, exist_ok=True)
-          nums = []
-          for p in folder.glob('case-*.json'):
-              m = re.fullmatch(r'case-(\d+)\.json', p.name)
-              if m:
-                  nums.append(int(m.group(1)))
-          counter_path = Path('data/case-counter.json')
-          counter = json.loads(counter_path.read_text(encoding='utf-8')) if counter_path.exists() else {'nextNumber': max(nums, default=0) + 1}
-          number = max(int(counter.get('nextNumber', 1)), max(nums, default=0) + 1)
-          counter_path.write_text(json.dumps({'nextNumber': number + 1}, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-          case_id = f'case-{number:03d}'
-          data = {
-              'id': case_id,
-              'number': number,
-              'name': 'حالة إسعافية جديدة',
-              'signs': [],
-              'intervention': [],
-              'precautions': []
-          }
-          path = folder / f'{case_id}.json'
-          path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-          index_path = Path('data/case-index.json')
-          entries = sorted([p.name for p in folder.glob('case-*.json')], key=lambda n: int(re.search(r'case-(\d+)', n).group(1)))
-          index_path.write_text(json.dumps(entries, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-          print(f'Created {path} (case {number})')
-          PY
-      - name: Commit new case
+      - uses: actions/checkout@v4
+      - name: Create next numbered case (highest existing number + 1)
+        run: python3 .github/scripts/create_case.py
+      - name: Commit and push
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/cases/ data/case-index.json data/case-counter.json
-          git commit -m "content: create next first-aid case" || echo "No changes to commit"
-          git push
+          git add data/cases data/case-index.json
+          git diff --cached --quiet && { echo "Nothing to commit"; exit 0; }
+          git commit -m "content: create next first-aid case"
+          for i in 1 2 3; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push && exit 0
+            sleep 3
+          done
+          exit 1
