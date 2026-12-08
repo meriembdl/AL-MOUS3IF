@@ -7,13 +7,17 @@ document.addEventListener('DOMContentLoaded', async () => {
   let cases = await Promise.all((indexFailed ? [] : paths).map(p => SiteData.get(`data/cases/${p}`, null)));
   cases = cases.filter(c => c && typeof c === 'object' && !Array.isArray(c) && c.name);
   cases.forEach((c, i) => { if (!Number.isFinite(Number(c.number))) c.number = Number((String(c.id||'').match(/\d+/)||[i+1])[0]); }); const search = document.getElementById('case-search'); const sort = document.getElementById('case-sort'); const count = document.getElementById('case-count'); const pagination = document.getElementById('case-pagination');
+  // Number shown to visitors: the editable `displayNumber` text if filled in, otherwise the internal `number`.
+  const shown = c => (String(c.displayNumber ?? '').trim() || String(c.number));
+  // Sorting uses the shown number when it is numeric, otherwise the internal number.
+  const key = c => { const m = String(shown(c)).match(/\d+(\.\d+)?/); const n = m ? parseFloat(m[0]) : NaN; return Number.isFinite(n) ? n : Number(c.number); };
   let page = 1; const perPage = 6;
   function render() {
-    const q = search.value.trim().toLowerCase(); let filtered = cases.filter(c => [c.name, ...(c.signs||[])].join(' ').toLowerCase().includes(q));
-    if (sort.value === 'desc') filtered.sort((a,b)=>b.number-a.number); else if (sort.value === 'name') filtered.sort((a,b)=>a.name.localeCompare(b.name,'ar')); else filtered.sort((a,b)=>a.number-b.number);
+    const q = search.value.trim().toLowerCase(); let filtered = cases.filter(c => [c.name, shown(c), ...(c.signs||[])].join(' ').toLowerCase().includes(q));
+    if (sort.value === 'desc') filtered.sort((a,b)=>key(b)-key(a)); else if (sort.value === 'name') filtered.sort((a,b)=>a.name.localeCompare(b.name,'ar')); else filtered.sort((a,b)=>key(a)-key(b));
     const pages = Math.max(1,Math.ceil(filtered.length/perPage)); page = Math.min(page,pages); count.textContent = `${filtered.length} حالة إسعافية`;
-    const shown = filtered.slice((page-1)*perPage,page*perPage);
-    grid.innerHTML = shown.length ? shown.map(c => `<article class="case-card"><div class="case-card-top"><span class="case-number">الحالة ${c.number}</span><span class="case-plus">✚</span></div><h2>${esc(c.name)}</h2><div class="case-section"><h3>العلامات</h3><ul>${(c.signs||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div class="case-section"><h3>كيف نتدخل؟</h3><ol>${(c.intervention||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div><div class="case-warning"><b>تجنّب</b><ul>${(c.precautions||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></article>`).join('') : `<div class="empty-state">${indexFailed ? 'تعذّر تحميل مكتبة الحالات حاليًا. يرجى إعادة المحاولة لاحقًا.' : (cases.length ? 'لم نعثر على حالات تطابق بحثك.' : 'لا توجد حالات منشورة بعد.')}</div>`;
+    const pageItems = filtered.slice((page-1)*perPage,page*perPage);
+    grid.innerHTML = pageItems.length ? pageItems.map(c => `<article class="case-card"><div class="case-card-top"><span class="case-number">الحالة ${esc(shown(c))}</span><span class="case-plus">✚</span></div><h2>${esc(c.name)}</h2><div class="case-section"><h3>العلامات</h3><ul>${(c.signs||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div class="case-section"><h3>كيف نتدخل؟</h3><ol>${(c.intervention||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div><div class="case-warning"><b>تجنّب</b><ul>${(c.precautions||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></article>`).join('') : `<div class="empty-state">${indexFailed ? 'تعذّر تحميل مكتبة الحالات حاليًا. يرجى إعادة المحاولة لاحقًا.' : (cases.length ? 'لم نعثر على حالات تطابق بحثك.' : 'لا توجد حالات منشورة بعد.')}</div>`;
     pagination.innerHTML = pages > 1 ? `<button ${page===1?'disabled':''} data-page="${page-1}">السابق</button><span>${page} / ${pages}</span><button ${page===pages?'disabled':''} data-page="${page+1}">التالي</button>` : '';
   }
   function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
