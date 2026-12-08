@@ -16,6 +16,7 @@ def create(root: Path = Path('.')):
     data = {
         'id': case_id,
         'number': number,
+        'displayNumber': str(number),
         'name': 'حالة إسعافية جديدة',
         'signs': [],
         'intervention': [],
