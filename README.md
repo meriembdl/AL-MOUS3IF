@@ -29,7 +29,6 @@ al-mous3if/
 │   ├── courses.json
 │   ├── settings.json
 │   ├── case-index.json
-│   ├── case-counter.json
 │   └── cases/     # one JSON file per first-aid case
 ├── public/uploads/ # admin-uploaded photos
 └── .github/workflows/
@@ -63,10 +62,17 @@ Then open `http://localhost:8000`.
 7. The CMS configuration editor is hidden with `settings.config: false`. The CMS forms expose content fields only.
 8. Upload member photos through the media library; files are stored in `public/uploads/` and referenced as `/uploads/...`.
 
-### First-aid case numbering
-Do not create a case with the normal collection create button. Use **إنشاء حالة جديدة وترقيمها آليًا** in the Cases collection. This starts `.github/workflows/create-case.yml`, which uses a persistent counter (and checks existing files as a safeguard), creates the next `case-NNN.json`, increments `data/case-counter.json`, and updates `data/case-index.json`. Deleting the highest-numbered case will not cause its number to be reused. Then open the new case in Pages CMS and fill its content. Case number and ID are read-only; deleting another case does not renumber existing cases.
+### First-aid cases (create / edit / delete)
+Each case is one file: `data/cases/case-NNN.json`. These files are the only source of truth.
+The public site cannot list a folder, so it reads `data/case-index.json`, which is **generated automatically** from the files (never edit it by hand).
 
-GitHub Actions must be enabled. The workflow requires repository `contents: write` permission. If repository rules require pull requests for all changes, this direct-commit workflow must be adjusted to create a PR instead.
+- **Create:** use **إنشاء حالة جديدة وترقيمها آليًا** in the Cases collection (normal "New entry" is disabled). `.github/workflows/create-case.yml` creates the next file = highest existing number + 1, and updates the index. Then open the new case and fill it in.
+- **Edit:** open the case in Pages CMS and save. The number and ID are read-only.
+- **Delete:** use the normal delete button of Pages CMS. The push touches `data/cases/`, so `.github/workflows/sync-case-index.yml` rebuilds the index. Numbers of the other cases never change; if the deleted case was the last one, the next new case reuses its number.
+- Every push triggers Cloudflare Pages, which redeploys the site.
+- If the library ever looks wrong: Actions tab → **Sync case index** → **Run workflow**.
+
+GitHub Actions must be enabled, and in repository **Settings → Actions → General → Workflow permissions** choose **Read and write permissions**. If branch rules require pull requests for all changes, the workflows' direct push must be adjusted.
 
 ## Cloudflare Pages deployment
 1. Sign in to Cloudflare and create a Pages project.
