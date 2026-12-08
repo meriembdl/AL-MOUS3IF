@@ -136,6 +136,7 @@ content:
     operations:
       create: false
       rename: false
+      delete: true
     actions:
       - name: create-case
         label: إنشاء حالة جديدة وترقيمها آليًا
@@ -143,7 +144,7 @@ content:
         scope: collection
         confirm:
           title: إنشاء حالة إسعافية جديدة؟
-          message: سيتم إنشاء ملف جديد برقم متسلسل دون تغيير أرقام الحالات السابقة.
+          message: سيتم إنشاء ملف جديد برقم يلي آخر حالة موجودة دون تغيير أرقام الحالات السابقة.
           button: إنشاء الحالة
     fields:
       - { name: id, label: المعرّف, type: string, hidden: true, readonly: true }
