@@ -33,7 +33,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (home.manager) {
       if (managerName && home.manager.name) managerName.textContent = home.manager.name;
       if (managerRole && home.manager.role) managerRole.textContent = home.manager.role;
-      if (managerImage && home.manager.image) managerImage.innerHTML = `<img src="${escapeHTML(home.manager.image)}" alt="${escapeHTML(home.manager.name || 'مدير المشروع')}">`;
+      if (managerImage && home.manager.image) { managerImage.innerHTML = `<img src="${escapeHTML(imageURL(home.manager.image))}" alt="${escapeHTML(home.manager.name || 'مدير المشروع')}">`; managerImage.querySelector('img').addEventListener('error', e => e.target.remove()); }
     }
   }
   if (document.body.dataset.page === 'project') loadMembers();
@@ -41,10 +41,24 @@ document.addEventListener('DOMContentLoaded', async () => {
   if (document.body.dataset.page === 'contact') loadContacts();
 });
 function escapeHTML(value='') { return String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+// Resolve CMS image paths. The CMS stores "/uploads/x.jpg", but the files live in "public/uploads/"
+// on this static site, so map it to a relative, URL-encoded path (handles spaces/special characters).
+function imageURL(path='') {
+  let p = String(path).trim();
+  if (!p || /^(https?:)?\/\/|^data:/i.test(p)) return p;
+  p = p.replace(/^\.?\/+/, '');
+  if (p.startsWith('uploads/')) p = 'public/' + p;
+  return p.split('/').map(part => encodeURIComponent((() => { try { return decodeURIComponent(part); } catch { return part; } })())).join('/');
+}
+// If an image fails to load, swap it for the placeholder instead of showing broken alt text.
+function imageFallback(img, placeholderClass='member-placeholder') {
+  const el = document.createElement('div'); el.className = placeholderClass; el.textContent = '✚'; img.replaceWith(el);
+}
 async function loadMembers() {
   const grid = document.getElementById('members-grid'); const members = await SiteData.get('data/members.json', []);
   if (!Array.isArray(members) || !members.length) { grid.innerHTML = '<div class="empty-state">سيتم الإعلان عن أعضاء المشروع قريبًا.</div>'; return; }
-  grid.innerHTML = members.map(m => `<article class="member-card">${m.image ? `<img src="${escapeHTML(m.image)}" alt="${escapeHTML(m.name)}">` : '<div class="member-placeholder">✚</div>'}<h3>${escapeHTML(m.name)}</h3><p>${escapeHTML(m.role || '')}</p></article>`).join('');
+  grid.innerHTML = members.map(m => `<article class="member-card">${m.image ? `<img src="${escapeHTML(imageURL(m.image))}" alt="${escapeHTML(m.name)}" loading="lazy">` : '<div class="member-placeholder">✚</div>'}<h3>${escapeHTML(m.name)}</h3><p>${escapeHTML(m.role || '')}</p></article>`).join('');
+  grid.querySelectorAll('.member-card img').forEach(img => img.addEventListener('error', () => imageFallback(img)));
 }
 async function loadCourses() {
   const grid = document.getElementById('courses-grid'); const courses = await SiteData.get('data/courses.json', []);
