@@ -146,6 +146,15 @@ content:
           title: إنشاء حالة إسعافية جديدة؟
           message: سيتم إنشاء ملف جديد برقم يلي آخر حالة موجودة دون تغيير أرقام الحالات السابقة.
           button: إنشاء الحالة
+      - name: delete-case
+        label: حذف هذه الحالة
+        workflow: delete-case.yml
+        scope: entry
+        icon: Delete02
+        confirm:
+          title: حذف هذه الحالة؟
+          message: سيتم حذف ملف الحالة نهائيًا وتحديث المكتبة. لن تتغير أرقام الحالات الأخرى.
+          button: حذف
     fields:
       - { name: id, label: المعرّف, type: string, hidden: true, readonly: true }
       - { name: number, label: رقم الحالة, type: number, readonly: true, required: true }
