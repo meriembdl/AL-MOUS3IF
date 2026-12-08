@@ -136,6 +136,7 @@ content:
     operations:
       create: false
       rename: false
+      delete: true
     actions:
       - name: create-case
         label: إنشاء حالة جديدة وترقيمها آليًا
