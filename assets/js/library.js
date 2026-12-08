@@ -11,13 +11,26 @@ document.addEventListener('DOMContentLoaded', async () => {
   const shown = c => (String(c.displayNumber ?? '').trim() || String(c.number));
   // Sorting uses the shown number when it is numeric, otherwise the internal number.
   const key = c => { const m = String(shown(c)).match(/\d+(\.\d+)?/); const n = m ? parseFloat(m[0]) : NaN; return Number.isFinite(n) ? n : Number(c.number); };
+  const ICON = {
+    eye:'<svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+    hand:'<svg viewBox="0 0 24 24"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg>',
+    ban:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>'
+  };
   let page = 1; const perPage = 6;
   function render() {
     const q = search.value.trim().toLowerCase(); let filtered = cases.filter(c => [c.name, shown(c), ...(c.signs||[])].join(' ').toLowerCase().includes(q));
     if (sort.value === 'desc') filtered.sort((a,b)=>key(b)-key(a)); else if (sort.value === 'name') filtered.sort((a,b)=>a.name.localeCompare(b.name,'ar')); else filtered.sort((a,b)=>key(a)-key(b));
     const pages = Math.max(1,Math.ceil(filtered.length/perPage)); page = Math.min(page,pages); count.textContent = `${filtered.length} حالة إسعافية`;
     const pageItems = filtered.slice((page-1)*perPage,page*perPage);
-    grid.innerHTML = pageItems.length ? pageItems.map(c => `<article class="case-card"><div class="case-card-top"><span class="case-number">الحالة ${esc(shown(c))}</span><span class="case-plus">✚</span></div><h2>${esc(c.name)}</h2><div class="case-section"><h3>العلامات</h3><ul>${(c.signs||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div class="case-section"><h3>كيف نتدخل؟</h3><ol>${(c.intervention||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div><div class="case-warning"><b>تجنّب</b><ul>${(c.precautions||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></article>`).join('') : `<div class="empty-state">${indexFailed ? 'تعذّر تحميل مكتبة الحالات حاليًا. يرجى إعادة المحاولة لاحقًا.' : (cases.length ? 'لم نعثر على حالات تطابق بحثك.' : 'لا توجد حالات منشورة بعد.')}</div>`;
+    grid.innerHTML = pageItems.length ? pageItems.map(c => {
+      const list = (arr, tag, cls='') => (arr||[]).length ? `<${tag}${cls?` class="${cls}"`:''}>${arr.map(x=>`<li>${esc(x)}</li>`).join('')}</${tag}>` : '';
+      const signs = list(c.signs,'ul'), steps = list(c.intervention,'ol','case-steps'), avoid = list(c.precautions,'ul');
+      return `<article class="case-card"><div class="case-tab"><span>الحالة</span><b>${esc(shown(c))}</b></div><div class="case-body"><div class="case-head"><h2>${esc(c.name)}</h2><span class="case-plus" aria-hidden="true">✚</span></div>`
+        + (signs ? `<section class="case-section"><h3><span class="case-ico" aria-hidden="true">${ICON.eye}</span>العلامات</h3>${signs}</section>` : '')
+        + (steps ? `<section class="case-section"><h3><span class="case-ico" aria-hidden="true">${ICON.hand}</span>كيف نتدخل؟</h3>${steps}</section>` : '')
+        + (avoid ? `<div class="case-warning"><h3><span class="case-ico" aria-hidden="true">${ICON.ban}</span>تجنّب</h3>${avoid}</div>` : '')
+        + `</div></article>`;
+    }).join('') : `<div class="empty-state">${indexFailed ? 'تعذّر تحميل مكتبة الحالات حاليًا. يرجى إعادة المحاولة لاحقًا.' : (cases.length ? 'لم نعثر على حالات تطابق بحثك.' : 'لا توجد حالات منشورة بعد.')}</div>`;
     pagination.innerHTML = pages > 1 ? `<button ${page===1?'disabled':''} data-page="${page-1}">السابق</button><span>${page} / ${pages}</span><button ${page===pages?'disabled':''} data-page="${page+1}">التالي</button>` : '';
   }
   function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
