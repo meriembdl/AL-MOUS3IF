@@ -66,7 +66,41 @@ async function loadCourses() {
   grid.innerHTML = courses.map(c => `<article class="course-card"><span class="course-symbol">◇</span><h3>${escapeHTML(c.name)}</h3><p>${escapeHTML(c.description || '')}</p>${(c.information || []).map(x => `<div class="course-info"><b>${escapeHTML(x.title)}</b><p>${escapeHTML(x.content)}</p></div>`).join('')}</article>`).join('');
 }
 async function loadContacts() {
-  const box = document.getElementById('contact-list'); const data = await SiteData.get('data/settings.json', {}); const kinds = [['email','البريد الإلكتروني','✉',v=>`mailto:${v}`],['phone','الهاتف','☎',v=>`tel:${v}`],['facebook','Facebook','f',v=>v],['instagram','Instagram','◎',v=>v],['tiktok','TikTok','♪',v=>v]];
-  const cards = kinds.flatMap(([key,label,icon,href]) => (data[key] || []).filter(Boolean).map(v => `<a class="contact-card" href="${escapeHTML(href(v))}" ${['facebook','instagram','tiktok'].includes(key) ? 'target="_blank" rel="noopener noreferrer"' : ''}><span class="contact-icon">${icon}</span><span><small>${label}</small><b>${escapeHTML(v)}</b></span><span class="arrow">←</span></a>`));
-  box.innerHTML = cards.length ? cards.join('') : '<div class="empty-state">سيتم إضافة وسائل التواصل الرسمية قريبًا.</div>';
+  const box = document.getElementById('contact-list');
+  if (!box) return;
+
+  const data = await SiteData.get('data/settings.json', {});
+  const kinds = [
+    ['email', 'البريد الإلكتروني', '✉', value => `mailto:${value}`],
+    ['phone', 'الهاتف', '☎', value => `tel:${value}`],
+    ['facebook', 'Facebook', 'f', value => value],
+    ['instagram', 'Instagram', '◎', value => value],
+    ['tiktok', 'TikTok', '♪', value => value]
+  ];
+  const socialPlatforms = ['facebook', 'instagram', 'tiktok'];
+
+  const cards = kinds.flatMap(([key, label, icon, makeHref]) => {
+    const values = Array.isArray(data[key]) ? data[key] : [];
+
+    return values.filter(Boolean).map(value => {
+      const isSocial = socialPlatforms.includes(key);
+      // Keep the real URL as the destination, but never display it to visitors.
+      const visibleText = isSocial
+        ? (key === 'facebook' ? 'زيارة صفحتنا الرسمية' : `تابعونا على ${label}`)
+        : value;
+      const externalLinkAttributes = isSocial
+        ? 'target="_blank" rel="noopener noreferrer"'
+        : '';
+
+      return `<a class="contact-card" href="${escapeHTML(makeHref(value))}" ${externalLinkAttributes}>
+        <span class="contact-icon">${icon}</span>
+        <span><small>${escapeHTML(label)}</small><b>${escapeHTML(visibleText)}</b></span>
+        <span class="arrow" aria-hidden="true">←</span>
+      </a>`;
+    });
+  });
+
+  box.innerHTML = cards.length
+    ? cards.join('')
+    : '<div class="empty-state">سيتم إضافة وسائل التواصل الرسمية قريبًا.</div>';
 }
