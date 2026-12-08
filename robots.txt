@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 
 # TODO: replace YOUR-DOMAIN with your real address (e.g. al-mous3if.pages.dev)
-Sitemap: https://YOUR-DOMAIN/sitemap.xml
+Sitemap: https://al-mous3if.al-mous3if.workers.dev/
