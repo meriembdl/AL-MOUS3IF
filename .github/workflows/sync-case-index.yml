@@ -20,17 +20,13 @@ jobs:
           import json, re
           from pathlib import Path
           folder = Path('data/cases')
-          names = sorted([p.name for p in folder.glob('case-*.json')],
+          names = sorted([p.name for p in folder.glob('case-*.json') if re.fullmatch(r'case-(\d+)\.json', p.name)],
                          key=lambda n: int(re.search(r'case-(\d+)', n).group(1)))
           Path('data/case-index.json').write_text(json.dumps(names, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-          cp = Path('data/case-counter.json')
-          nums = [int(re.search(r'case-(\d+)', n).group(1)) for n in names]
-          cur = json.loads(cp.read_text(encoding='utf-8')).get('nextNumber', 1) if cp.exists() else 1
-          cp.write_text(json.dumps({'nextNumber': max(cur, max(nums, default=0) + 1)}, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
           PY
       - name: Commit if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/case-index.json data/case-counter.json
-          git diff --cached --quiet && echo "No changes" || (git commit -m "content: sync case index" && git push)
+          git add data/case-index.json
+          git diff --cached --quiet && echo "No changes" || (git commit -m "content: sync case index" && git pull --rebase origin ${GITHUB_REF_NAME} && git push)
