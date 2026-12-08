@@ -30,10 +30,7 @@ jobs:
               m = re.fullmatch(r'case-(\d+)\.json', p.name)
               if m:
                   nums.append(int(m.group(1)))
-          counter_path = Path('data/case-counter.json')
-          counter = json.loads(counter_path.read_text(encoding='utf-8')) if counter_path.exists() else {'nextNumber': max(nums, default=0) + 1}
-          number = max(int(counter.get('nextNumber', 1)), max(nums, default=0) + 1)
-          counter_path.write_text(json.dumps({'nextNumber': number + 1}, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+          number = max(nums, default=0) + 1
           case_id = f'case-{number:03d}'
           data = {
               'id': case_id,
