@@ -1,32 +1,33 @@
 name: Sync case index
+# Runs whenever a case file is created, edited or DELETED (for example from Pages CMS),
+# and can also be started by hand from the Actions tab.
 on:
+  workflow_dispatch:
   push:
     paths:
       - 'data/cases/**'
+      - '.github/scripts/sync_case_index.py'
 permissions:
   contents: write
 concurrency:
-  group: sync-case-index-${{ github.ref }}
+  group: case-files-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Rebuild data/case-index.json from existing case files
-        shell: bash
-        run: |
-          python3 - <<'PY'
-          import json, re
-          from pathlib import Path
-          folder = Path('data/cases')
-          names = sorted([p.name for p in folder.glob('case-*.json') if re.fullmatch(r'case-(\d+)\.json', p.name)],
-                         key=lambda n: int(re.search(r'case-(\d+)', n).group(1)))
-          Path('data/case-index.json').write_text(json.dumps(names, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-          PY
+      - name: Rebuild data/case-index.json from the real case files
+        run: python3 .github/scripts/sync_case_index.py
       - name: Commit if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/case-index.json
-          git diff --cached --quiet && echo "No changes" || (git commit -m "content: sync case index" && git pull --rebase origin ${GITHUB_REF_NAME} && git push)
+          git diff --cached --quiet && { echo "Index already up to date"; exit 0; }
+          git commit -m "content: sync case index"
+          for i in 1 2 3; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push && exit 0
+            sleep 3
+          done
+          exit 1
