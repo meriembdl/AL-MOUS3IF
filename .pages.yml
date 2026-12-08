@@ -157,7 +157,8 @@ content:
           button: حذف
     fields:
       - { name: id, label: المعرّف, type: string, hidden: true, readonly: true }
-      - { name: number, label: رقم الحالة, type: number, readonly: true, required: true }
+      - { name: number, label: الرقم الداخلي (للمطوّر فقط - لا يظهر للزوار), type: number, readonly: true, required: true }
+      - { name: displayNumber, label: الرقم الظاهر للزوار (يمكنك تعديله بحرية), type: string }
       - { name: name, label: اسم الحالة, type: string, required: true }
       - { name: signs, label: العلامات, type: string, list: true }
       - { name: intervention, label: كيف نتدخل؟ (خطوة في كل سطر), type: string, list: true }
