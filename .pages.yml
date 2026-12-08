@@ -136,7 +136,6 @@ content:
     operations:
       create: false
       rename: false
-      delete: true
     actions:
       - name: create-case
         label: إنشاء حالة جديدة وترقيمها آليًا
@@ -146,14 +145,6 @@ content:
           title: إنشاء حالة إسعافية جديدة؟
           message: سيتم إنشاء ملف جديد برقم متسلسل دون تغيير أرقام الحالات السابقة.
           button: إنشاء الحالة
-      - name: delete-case
-        label: حذف الحالة
-        workflow: delete-case.yml
-        scope: entry
-        confirm:
-          title: حذف هذه الحالة؟
-          message: سيتم حذف الحالة نهائيًا ولن يُعاد استخدام رقمها.
-          button: حذف
     fields:
       - { name: id, label: المعرّف, type: string, hidden: true, readonly: true }
       - { name: number, label: رقم الحالة, type: number, readonly: true, required: true }
