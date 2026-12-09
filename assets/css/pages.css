@@ -1,0 +1,51 @@
+/* Inner pages — project, courses, contact (uses tokens from style.css) */
+.project-story{padding-top:var(--sp-4)}
+.story-card{display:grid;grid-template-columns:76px 1fr;gap:var(--sp-4);align-items:start;border:1px solid var(--line);border-radius:var(--r-xl);padding:var(--card-pad-lg);background:#fff;box-shadow:var(--shadow)}
+.story-symbol{width:68px;height:68px;display:grid;place-items:center;border-radius:50%;background:var(--red);color:#fff;font-size:26px;box-shadow:0 14px 24px -14px rgba(198,6,23,.6)}
+.story-card h2,.contact-copy h2{font:700 var(--fs-h2)/1.5 var(--f-display);margin:var(--sp-2) 0}
+.story-card p,.contact-copy p{color:var(--muted);font-size:var(--fs-body);line-height:1.95;margin:0 0 var(--sp-2)}
+.member-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--sp-3);margin-top:var(--sp-4)}
+.member-card{text-align:center;border:1px solid var(--line);border-radius:var(--r-md);padding:var(--card-pad) var(--sp-3);background:#fff;transition:transform .25s,box-shadow .25s}
+.member-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.member-card img,.member-placeholder{width:76px;height:76px;border-radius:50%;object-fit:cover;margin:auto auto var(--sp-3);display:block;border:3px solid var(--pink)}
+.member-placeholder{display:grid;place-items:center;background:var(--ink);color:#fff;font-size:24px}
+.member-card h3{font:700 var(--fs-h3) var(--f-ui);margin:4px}
+.member-card p{color:var(--faint);font-size:var(--fs-xs);margin:0}
+.scout-note{display:flex;align-items:center;gap:var(--sp-3);padding:10px 10px 10px 22px;background:var(--ink);color:#fff;border-radius:999px}
+.scout-note>span{display:grid;place-items:center;width:var(--icon-lg);height:var(--icon-lg);flex:0 0 var(--icon-lg);border-radius:50%;background:var(--red);font-size:20px;color:#fff}
+.scout-note h2{font:700 var(--fs-h3) var(--f-ui);margin:0}
+.scout-note p{font-size:var(--fs-sm);color:rgba(255,255,255,.65);margin:2px 0 0}
+.course-benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-3)}
+.course-benefits article{padding:var(--card-pad);border:1px solid var(--line);border-radius:var(--r-lg);background:#fff;box-shadow:var(--shadow);transition:transform .25s,background .25s,color .25s}
+.course-benefits article:hover{transform:translateY(-3px);background:var(--red);color:#fff}
+.course-benefits article:hover p{color:rgba(255,255,255,.8)}
+.course-benefits article:hover>span{background:#fff}
+.course-benefits article>span{display:grid;place-items:center;width:var(--icon-sm);height:var(--icon-sm);border-radius:50%;background:var(--pink);color:var(--red);font:800 12px var(--f-ui)}
+.course-benefits h3{font:700 var(--fs-h3) var(--f-ui);margin:var(--sp-3) 0 4px}
+.course-benefits p{color:var(--muted);font-size:var(--fs-sm);margin:0;line-height:1.8}
+.courses-heading{margin-top:var(--sp-5)}
+.course-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--sp-3)}
+.course-card{border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--card-pad);background:#fff;box-shadow:var(--shadow)}
+.course-symbol{width:var(--icon-md);height:var(--icon-md);border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:16px}
+.course-card h3{font:700 16px var(--f-ui);margin:var(--sp-3) 0 4px}
+.course-card>p,.course-info p{color:var(--muted);font-size:var(--fs-sm);margin:0 0 6px}
+.course-info{padding-top:var(--sp-2);border-top:1px dashed var(--line);margin-top:var(--sp-2)}
+.course-info b{font-size:var(--fs-sm);color:var(--red)}
+.contact-layout{display:grid;grid-template-columns:.85fr 1.15fr;gap:var(--sp-3)}
+.contact-copy{background:#fff;border:1px solid var(--line);border-radius:var(--r-xl);padding:var(--card-pad-lg);box-shadow:var(--shadow)}
+.contact-emergency{margin-top:var(--sp-4);background:var(--red);color:#fff;border-radius:var(--r-lg);padding:var(--sp-4) 22px;display:grid;gap:2px;position:relative;overflow:hidden;isolation:isolate}
+.contact-emergency:after{content:'';position:absolute;z-index:-1;width:150px;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.1);left:-40px;bottom:-70px}
+.contact-emergency b{color:#fff;font:700 var(--fs-h3) var(--f-ui)}
+.contact-emergency span{font-size:var(--fs-xs);color:rgba(255,255,255,.8)}
+.contact-emergency a{font:800 30px/1.3 var(--f-ui);color:#fff}
+.contact-list{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-2);align-content:start}
+.contact-card{display:flex;align-items:center;gap:var(--sp-2);border:1px solid var(--line);border-radius:999px;padding:7px 10px;min-width:0;background:#fff;transition:background .2s,border-color .2s}
+.contact-card:hover{background:var(--pink);border-color:#f6c7c1}
+.contact-icon{width:var(--icon-md);height:var(--icon-md);flex:0 0 var(--icon-md);border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px;transition:background .2s}
+.contact-card:hover .contact-icon{background:var(--red)}
+.contact-card small,.contact-card b{display:block}
+.contact-card small{color:var(--faint);font-size:10px;line-height:1.5}
+.contact-card b{font:600 var(--fs-sm) var(--f-ui);overflow-wrap:anywhere}
+.contact-card .arrow{margin-right:auto;color:var(--ink);width:26px;height:26px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font-size:12px;flex:0 0 26px;background:#fff}
+@media(max-width:900px){.member-grid{grid-template-columns:repeat(2,1fr)}.contact-layout{grid-template-columns:1fr}.course-benefits{grid-template-columns:1fr}}
+@media(max-width:600px){.story-card{grid-template-columns:1fr;padding:var(--card-pad);border-radius:var(--r-lg)}.story-symbol{width:52px;height:52px;font-size:20px}.course-grid,.contact-list{grid-template-columns:1fr}.contact-copy{padding:var(--card-pad);border-radius:var(--r-lg)}.contact-card{border-radius:var(--r-md)}.scout-note{border-radius:var(--r-lg);padding:var(--sp-3)}.contact-emergency a{font-size:26px}.member-card img,.member-placeholder{width:64px;height:64px}}
