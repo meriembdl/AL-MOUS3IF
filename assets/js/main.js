@@ -71,11 +71,11 @@ async function loadContacts() {
 
   const data = await SiteData.get('data/settings.json', {});
   const kinds = [
-    ['email', 'البريد الإلكتروني', '✉', value => `mailto:${value}`],
-    ['phone', 'الهاتف', '☎', value => `tel:${value}`],
-    ['facebook', 'Facebook', 'f', value => value],
-    ['instagram', 'Instagram', '◎', value => value],
-    ['tiktok', 'TikTok', '♪', value => value]
+    ['email', 'البريد الإلكتروني', '<i class="fa-solid fa-envelope"></i>', value => `mailto:${value}`],
+    ['phone', 'الهاتف', '<i class="fa-solid fa-phone"></i>', value => `tel:${value}`],
+    ['facebook', 'Facebook', '<i class="fa-brands fa-facebook-f"></i>', value => value],
+    ['instagram', 'Instagram', '<i class="fa-brands fa-instagram"></i>', value => value],
+    ['tiktok', 'TikTok', '<i class="fa-brands fa-tiktok"></i>', value => value]
   ];
   const socialPlatforms = ['facebook', 'instagram', 'tiktok'];
 
