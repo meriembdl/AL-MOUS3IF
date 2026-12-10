@@ -53,10 +53,3 @@
   .objective-grid{grid-template-columns:1fr}
   
 }
-
-@media(max-width:700px){
-  .technical-support{margin:22px 0 16px}
-  .technical-support-inner{grid-template-columns:1fr;text-align:center;justify-items:center;gap:12px;padding:22px 18px}
-  .technical-support-copy p{font-size:12px}
-  .technical-support-link{width:100%;min-width:0;max-width:340px}
-}
