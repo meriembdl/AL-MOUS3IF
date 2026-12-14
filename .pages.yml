@@ -182,7 +182,7 @@ content:
     fields:
       - { name: name, label: اسم الدورة, type: string, required: true }
       - { name: description, label: وصف الدورة, type: text }
-      - { name: link, label: رابط الزر "اضغط هنا" (اختياري), type: string }
+      - { name: link, label: رابط الزر "اضغط هنا للتسجيل" (اختياري), type: string }
       - name: information
         label: معلومات إضافية
         type: object
