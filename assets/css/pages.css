@@ -49,3 +49,39 @@
 .contact-card .arrow{margin-right:auto;color:var(--ink);width:26px;height:26px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font-size:12px;flex:0 0 26px;background:#fff}
 @media(max-width:900px){.member-grid{grid-template-columns:repeat(2,1fr)}.contact-layout{grid-template-columns:1fr}.course-benefits{grid-template-columns:1fr}}
 @media(max-width:600px){.story-card{grid-template-columns:1fr;padding:var(--card-pad);border-radius:var(--r-lg)}.story-symbol{width:52px;height:52px;font-size:20px}.course-grid,.contact-list{grid-template-columns:1fr}.contact-copy{padding:var(--card-pad);border-radius:var(--r-lg)}.contact-card{border-radius:var(--r-md)}.scout-note{border-radius:var(--r-lg);padding:var(--sp-3)}.contact-emergency a{font-size:26px}.member-card img,.member-placeholder{width:64px;height:64px}}
+
+.course-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    min-width: 0;
+}
+
+.course-card {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
+}
+
+.course-card h3,
+.course-card p,
+.course-info,
+.course-info b {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+
+@media (max-width: 600px) {
+    .course-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .course-card {
+        width: 100%;
+        min-width: 0;
+    }
+}
+
