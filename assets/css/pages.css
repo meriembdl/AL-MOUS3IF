@@ -46,6 +46,27 @@
 .contact-card small,.contact-card b{display:block}
 .contact-card small{color:var(--faint);font-size:10px;line-height:1.5}
 .contact-card b{font:600 var(--fs-sm) var(--f-ui);overflow-wrap:anywhere}
+
+/* Course registration button */
+.course-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 16px;
+  padding: 10px 24px;
+  background: var(--red);
+  color: #fff;
+  border-radius: 999px;
+  font: 700 13px var(--f-ui);
+  text-decoration: none;
+  transition: background .2s, transform .2s;
+}
+
+.course-action:hover {
+  background: var(--red-dark);
+  transform: translateY(-2px);
+}
+
 .contact-card .arrow{margin-right:auto;color:var(--ink);width:26px;height:26px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font-size:12px;flex:0 0 26px;background:#fff}
 @media(max-width:900px){.member-grid{grid-template-columns:repeat(2,1fr)}.contact-layout{grid-template-columns:1fr}.course-benefits{grid-template-columns:1fr}}
 @media(max-width:600px){.story-card{grid-template-columns:1fr;padding:var(--card-pad);border-radius:var(--r-lg)}.story-symbol{width:52px;height:52px;font-size:20px}.course-grid,.contact-list{grid-template-columns:1fr}.contact-copy{padding:var(--card-pad);border-radius:var(--r-lg)}.contact-card{border-radius:var(--r-md)}.scout-note{border-radius:var(--r-lg);padding:var(--sp-3)}.contact-emergency a{font-size:26px}.member-card img,.member-placeholder{width:64px;height:64px}}
