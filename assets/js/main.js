@@ -60,10 +60,64 @@ async function loadMembers() {
   grid.innerHTML = members.map(m => `<article class="member-card">${m.image ? `<img src="${escapeHTML(imageURL(m.image))}" alt="${escapeHTML(m.name)}" loading="lazy">` : '<div class="member-placeholder">✚</div>'}<h3>${escapeHTML(m.name)}</h3><p>${escapeHTML(m.role || '')}</p></article>`).join('');
   grid.querySelectorAll('.member-card img').forEach(img => img.addEventListener('error', () => imageFallback(img)));
 }
+
 async function loadCourses() {
-  const grid = document.getElementById('courses-grid'); const courses = await SiteData.get('data/courses.json', []);
-  if (!Array.isArray(courses) || !courses.length) { const copy = await SiteData.get('data/site-content.json', {}); const msg = copy?.courses?.emptyMessage || 'ستُعلن الدورات ومواعيد التسجيل قريبًا بإذن الله.'; grid.innerHTML = `<div class="empty-state">${escapeHTML(msg)}</div>`; return; }
-  grid.innerHTML = courses.map(c => `<article class="course-card"><span class="course-symbol">◇</span><h3>${escapeHTML(c.name)}</h3><p>${escapeHTML(c.description || '')}</p>${(c.information || []).map(x => `<div class="course-info"><b>${escapeHTML(x.title)}</b><p>${escapeHTML(x.content)}</p></div>`).join('')}</article>`).join('');
+  const grid = document.getElementById('courses-grid');
+  const courses = await SiteData.get('data/courses.json', []);
+
+  if (!Array.isArray(courses) || !courses.length) {
+    const copy = await SiteData.get('data/site-content.json', {});
+    const msg = copy?.courses?.emptyMessage ||
+      'ستُعلن الدورات ومواعيد التسجيل قريبًا بإذن الله.';
+
+    grid.innerHTML = `<div class="empty-state">${escapeHTML(msg)}</div>`;
+    return;
+  }
+
+  grid.innerHTML = courses.map(c => {
+    // Accept only valid HTTP or HTTPS links.
+    let safeLink = '';
+
+    try {
+      const url = new URL(String(c.link || '').trim());
+
+      if (url.protocol === 'https:' || url.protocol === 'http:') {
+        safeLink = url.href;
+      }
+    } catch {
+      safeLink = '';
+    }
+
+    // Show the button only when a valid link exists.
+    const linkButton = safeLink
+      ? `<a class="course-action"
+            href="${escapeHTML(safeLink)}"
+            target="_blank"
+            rel="noopener noreferrer">
+            اضغط هنا
+         </a>`
+      : '';
+
+    return `
+      <article class="course-card">
+        <span class="course-symbol">◇</span>
+
+        <h3>${escapeHTML(c.name)}</h3>
+
+        <p>${escapeHTML(c.description || '')}</p>
+
+        ${(Array.isArray(c.information) ? c.information : [])
+          .map(x => `
+            <div class="course-info">
+              <b>${escapeHTML(x.title || '')}</b>
+              <p>${escapeHTML(x.content || '')}</p>
+            </div>
+          `).join('')}
+
+        ${linkButton}
+      </article>
+    `;
+  }).join('');
 }
 async function loadContacts() {
   const box = document.getElementById('contact-list');
