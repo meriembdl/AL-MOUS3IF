@@ -189,7 +189,7 @@ content:
         fields:
           - { name: title, label: عنوان المعلومة, type: string }
           - { name: content, label: محتوى المعلومة, type: text }
-
+          - { name: link, label: رابط الزر (اختياري), type: string }
   - name: contacts
     label: معلومات التواصل
     type: file
