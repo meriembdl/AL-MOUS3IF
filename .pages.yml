@@ -182,6 +182,7 @@ content:
     fields:
       - { name: name, label: اسم الدورة, type: string, required: true }
       - { name: description, label: وصف الدورة, type: text }
+      - { name: link, label: رابط الزر "اضغط هنا" (اختياري), type: string }
       - name: information
         label: معلومات إضافية
         type: object
@@ -189,7 +190,6 @@ content:
         fields:
           - { name: title, label: عنوان المعلومة, type: string }
           - { name: content, label: محتوى المعلومة, type: text }
-          - { name: link, label: رابط الزر (اختياري), type: string }
   - name: contacts
     label: معلومات التواصل
     type: file
