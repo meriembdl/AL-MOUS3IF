@@ -94,7 +94,7 @@ async function loadCourses() {
             href="${escapeHTML(safeLink)}"
             target="_blank"
             rel="noopener noreferrer">
-            اضغط هنا
+            اضغط هنا للتسجيل
          </a>`
       : '';
 
